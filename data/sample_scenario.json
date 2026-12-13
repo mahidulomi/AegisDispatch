@@ -1,0 +1,49 @@
+{
+  "nodes": [
+    {"node_id": "H1", "name": "Central Relief Hub", "node_type": "HUB", "lat": 24.8949, "lon": 91.8687},
+    {"node_id": "H2", "name": "North Logistics Depot", "node_type": "HUB", "lat": 24.9150, "lon": 91.8720},
+    {"node_id": "J1", "name": "Amberkhana Junction", "node_type": "JUNCTION", "lat": 24.9020, "lon": 91.8650},
+    {"node_id": "J2", "name": "Subidbazar Crossing", "node_type": "JUNCTION", "lat": 24.9080, "lon": 91.8550},
+    {"node_id": "Z1", "name": "Sunamganj Flood Zone A", "node_type": "ZONE", "lat": 25.0658, "lon": 91.3950},
+    {"node_id": "Z2", "name": "Companiganj Shelter Zone B", "node_type": "ZONE", "lat": 25.1020, "lon": 91.7750}
+  ],
+  "edges": [
+    {"edge_id": "E1", "from_node": "H1", "to_node": "J1", "distance_km": 2.5, "speed_kmh": 35.0, "hazard_score": 0.10, "capacity": 200, "is_blocked": false},
+    {"edge_id": "E2", "from_node": "J1", "to_node": "Z1", "distance_km": 48.0, "speed_kmh": 40.0, "hazard_score": 0.25, "capacity": 150, "is_blocked": false},
+    {"edge_id": "E3", "from_node": "H2", "to_node": "J2", "distance_km": 6.0, "speed_kmh": 35.0, "hazard_score": 0.05, "capacity": 200, "is_blocked": false},
+    {"edge_id": "E4", "from_node": "J2", "to_node": "Z2", "distance_km": 26.0, "speed_kmh": 35.0, "hazard_score": 0.15, "capacity": 150, "is_blocked": false},
+    {"edge_id": "E5", "from_node": "J2", "to_node": "Z1", "distance_km": 42.0, "speed_kmh": 38.0, "hazard_score": 0.12, "capacity": 150, "is_blocked": false},
+    {"edge_id": "E6", "from_node": "J1", "to_node": "J2", "distance_km": 5.5, "speed_kmh": 30.0, "hazard_score": 0.10, "capacity": 150, "is_blocked": false}
+  ],
+  "stocks": [
+    {"hub_node_id": "H1", "resource_type": "water", "available_qty": 150},
+    {"hub_node_id": "H1", "resource_type": "medical_kit", "available_qty": 80},
+    {"hub_node_id": "H2", "resource_type": "water", "available_qty": 120},
+    {"hub_node_id": "H2", "resource_type": "medical_kit", "available_qty": 60}
+  ],
+  "requests": [
+    {"request_id": "REQ-01", "zone_node_id": "Z1", "idempotency_key": "KEY-01", "resource_type": "water", "requested_qty": 110, "urgency": 9},
+    {"request_id": "REQ-02", "zone_node_id": "Z2", "idempotency_key": "KEY-02", "resource_type": "medical_kit", "requested_qty": 70, "urgency": 10}
+  ],
+  "events": [
+    {
+      "step": 1,
+      "event_type": "ROAD_BLOCK",
+      "edge_id": "E2",
+      "note": "Bridge E2 flooded toward Zone A"
+    },
+    {
+      "step": 2,
+      "event_type": "NEW_REQUEST",
+      "note": "New urgent water SOS at Zone B",
+      "new_request": {
+        "request_id": "REQ-03",
+        "zone_node_id": "Z2",
+        "idempotency_key": "KEY-03",
+        "resource_type": "water",
+        "requested_qty": 90,
+        "urgency": 10
+      }
+    }
+  ]
+}
